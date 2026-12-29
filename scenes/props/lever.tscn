@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/lever.gd" id="1_61j7i"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/lever_stand.res" id="2_wmpb7"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/lever_arm.res" id="3_0p4n3"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="4_tgv5d"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="5_3bl5o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enilv"]
+size = Vector3(0.34, 2, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4tdpf"]
+size = Vector3(0.95, 1.6, 0.6)
+
+[node name="Lever" type="Node3D" unique_id=1136594182]
+script = ExtResource("1_61j7i")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=519596635]
+mesh = ExtResource("2_wmpb7")
+
+[node name="Arm" type="MeshInstance3D" parent="." unique_id=439760220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = ExtResource("3_0p4n3")
+
+[node name="TextLeft" type="Label3D" parent="." unique_id=1543654082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.97, -0.17)
+pixel_size = 0.0026
+double_sided = false
+texture_filter = 5
+modulate = Color(0.3, 0.3, 0.3, 1)
+text = "—"
+font = ExtResource("4_tgv5d")
+font_size = 44
+outline_size = 0
+
+[node name="TextRight" type="Label3D" parent="." unique_id=1040300591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76, -0.17)
+pixel_size = 0.0026
+double_sided = false
+texture_filter = 5
+modulate = Color(0.3, 0.3, 0.3, 1)
+text = "—"
+font = ExtResource("4_tgv5d")
+font_size = 44
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="." unique_id=1343330511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, -0.179)
+pixel_size = 0.0026
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.85, 0.95, 0.85, 1)
+text = "СТРЕЛКА"
+font = ExtResource("4_tgv5d")
+font_size = 48
+outline_size = 0
+
+[node name="Exit" type="Label3D" parent="." unique_id=720960041]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.42, -0.224)
+pixel_size = 0.003
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.85, 0.95, 0.85, 1)
+text = "ВЫХОД"
+font = ExtResource("4_tgv5d")
+font_size = 48
+outline_size = 0
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=651413558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0.35)
+light_color = Color(0.45, 1, 0.55, 1)
+light_energy = 0.55
+omni_range = 3.4
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1099204949]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=704468422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.08)
+shape = SubResource("BoxShape3D_enilv")
+
+[node name="UseLever" type="StaticBody3D" parent="." unique_id=912501023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.05)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_3bl5o")
+action = &"lever"
+
+[node name="Shape" type="CollisionShape3D" parent="UseLever" unique_id=1690415716]
+shape = SubResource("BoxShape3D_4tdpf")

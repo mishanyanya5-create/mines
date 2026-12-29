@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/cabinet.gd" id="1_gbcut"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cabinet.res" id="2_ybj3w"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cabinet_door.res" id="3_wrksm"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="4_bnt3f"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/led_ball.res" id="5_ri6gi"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="6_km2uj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0aw3u"]
+size = Vector3(0.74, 1.9, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xqmqi"]
+size = Vector3(0.8, 1, 0.24)
+
+[node name="Cabinet" type="Node3D" unique_id=105378355]
+script = ExtResource("1_gbcut")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=950949590]
+mesh = ExtResource("2_ybj3w")
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=85458913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.28, 0.232)
+mesh = ExtResource("3_wrksm")
+
+[node name="Mark" type="Label3D" parent="Door" unique_id=1067364625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.17, 0.0302)
+pixel_size = 0.0028
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "⚡"
+font = ExtResource("4_bnt3f")
+font_size = 40
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Door" unique_id=2044838966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.16, 0.0272)
+pixel_size = 0.003
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "Щ-1"
+font = ExtResource("4_bnt3f")
+font_size = 44
+outline_size = 0
+
+[node name="Status" type="MeshInstance3D" parent="." unique_id=1509213457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 1.8, 0.14)
+mesh = ExtResource("5_ri6gi")
+
+[node name="StatusLight" type="OmniLight3D" parent="." unique_id=107531273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.86, 0.42)
+light_energy = 0.5
+light_volumetric_fog_energy = 0.0
+omni_range = 2.6
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=828049830]
+collision_mask = 0
+
+[node name="Box" type="CollisionShape3D" parent="Body" unique_id=1215647212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.13)
+shape = SubResource("BoxShape3D_0aw3u")
+
+[node name="UsePanel" type="StaticBody3D" parent="." unique_id=1880884776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0.26)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("6_km2uj")
+action = &"panel"
+
+[node name="Shape" type="CollisionShape3D" parent="UsePanel" unique_id=1057656955]
+shape = SubResource("BoxShape3D_xqmqi")

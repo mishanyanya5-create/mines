@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/transformer.gd" id="1_iqmdg"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/transformer.res" id="2_uerqq"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/breaker.res" id="3_ni7if"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/led_ball.res" id="4_vt2vs"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="5_jmlgy"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="6_jfy2m"]
+
+[sub_resource type="Gradient" id="Gradient_7uhd6"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.62, 0.32, 1, 0.3, 0.05, 0.01, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k0ou6"]
+gradient = SubResource("Gradient_7uhd6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uwgm5"]
+particle_flag_align_y = true
+direction = Vector3(-1, 0.6, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.5
+gravity = Vector3(0, -9, 0)
+scale_min = 0.4
+color_ramp = SubResource("GradientTexture1D_k0ou6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7q60"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(4.2, 2.7, 1.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5lo8n"]
+material = SubResource("StandardMaterial3D_r7q60")
+size = Vector3(0.0045, 0.06, 0.0045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2rwcq"]
+size = Vector3(2.1, 2.2, 1.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_topy2"]
+size = Vector3(3.3, 0.24, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w5m1c"]
+size = Vector3(3.6, 1.8, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5potg"]
+size = Vector3(3.6, 1.8, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1bng"]
+size = Vector3(0.08, 1.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qx6qa"]
+size = Vector3(0.5, 1.7, 0.95)
+
+[node name="Transformer" type="Node3D" unique_id=178089580]
+script = ExtResource("1_iqmdg")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1198983503]
+mesh = ExtResource("2_uerqq")
+
+[node name="Breaker" type="MeshInstance3D" parent="." unique_id=2026028562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.985, 1.22, 0)
+mesh = ExtResource("3_ni7if")
+
+[node name="Status" type="MeshInstance3D" parent="." unique_id=639357392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 1.84, 0)
+mesh = ExtResource("4_vt2vs")
+
+[node name="Danger" type="Label3D" parent="." unique_id=1778457915]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.978, 0.79, 0)
+pixel_size = 0.0022
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "⚡
+НЕ ВЛЕЗАЙ
+УБЬЁТ"
+font = ExtResource("5_jmlgy")
+font_size = 34
+outline_size = 0
+
+[node name="StatusLight" type="OmniLight3D" parent="." unique_id=48206713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.85, 0)
+light_color = Color(0.25, 1, 0.4, 1)
+light_energy = 0.7
+omni_range = 4.5
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1879802456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.6, 0.1)
+emitting = false
+amount = 26
+lifetime = 0.7
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_uwgm5")
+draw_pass_1 = SubResource("BoxMesh_5lo8n")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1563232110]
+collision_mask = 0
+
+[node name="Tank" type="CollisionShape3D" parent="Body" unique_id=1676371366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.1, 0)
+shape = SubResource("BoxShape3D_2rwcq")
+
+[node name="Pad" type="CollisionShape3D" parent="Body" unique_id=2015243883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_topy2")
+
+[node name="FenceN" type="CollisionShape3D" parent="Body" unique_id=1400944717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.9, -1.6)
+shape = SubResource("BoxShape3D_w5m1c")
+
+[node name="FenceS" type="CollisionShape3D" parent="Body" unique_id=934808629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.9, 1.6)
+shape = SubResource("BoxShape3D_5potg")
+
+[node name="FenceE" type="CollisionShape3D" parent="Body" unique_id=1256146638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.9, 0)
+shape = SubResource("BoxShape3D_w1bng")
+
+[node name="UseTransformer" type="StaticBody3D" parent="." unique_id=1549577081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.2, 0)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("6_jfy2m")
+action = &"transformer"
+
+[node name="Shape" type="CollisionShape3D" parent="UseTransformer" unique_id=1464305636]
+shape = SubResource("BoxShape3D_qx6qa")

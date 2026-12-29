@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/crate.res" id="1_yyq4m"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="2_ou5ok"]
+
+[node name="Crate" type="Node3D" unique_id=88262152]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1664155910]
+mesh = ExtResource("1_yyq4m")
+
+[node name="Text" type="Label3D" parent="." unique_id=1028512989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.262)
+pixel_size = 0.003
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.12, 0.1, 0.08, 1)
+text = "ЗАКАЗ"
+font = ExtResource("2_ou5ok")
+font_size = 64
+outline_size = 0

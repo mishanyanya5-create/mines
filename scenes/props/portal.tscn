@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/portal.res" id="1_p58te"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="2_121pt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fwv1f"]
+size = Vector3(0.26, 3.2, 4.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nviht"]
+size = Vector3(1.6, 2.8, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gjoxc"]
+size = Vector3(0.26, 3.2, 4.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vv4q"]
+size = Vector3(1.6, 2.8, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7i1m"]
+size = Vector3(4.6, 0.3, 4.1)
+
+[node name="Portal" type="Node3D" unique_id=2082025469]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1208813243]
+mesh = ExtResource("1_p58te")
+
+[node name="Sign" type="Label3D" parent="." unique_id=540461866]
+transform = Transform3D(0.99978065, 0.02094242, 0, -0.02094242, 0.99978065, 0, 0, 0, 1, 0, 3.52, 0.128)
+pixel_size = 0.0042
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.1, 0.09, 0.08, 1)
+text = "ШАХТА  № 6"
+font = ExtResource("2_121pt")
+font_size = 88
+outline_size = 0
+
+[node name="Warning" type="Label3D" parent="." unique_id=1550452940]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, -2.75, 1.55, 0.102)
+pixel_size = 0.0028
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "СТОЙ!
+ПРОХОД
+ЗАПРЕЩЁН"
+font = ExtResource("2_121pt")
+font_size = 44
+outline_size = 0
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1164000295]
+collision_mask = 0
+
+[node name="Side-1" type="CollisionShape3D" parent="Body" unique_id=5641140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 1.6, -1.9)
+shape = SubResource("BoxShape3D_fwv1f")
+
+[node name="Front-1" type="CollisionShape3D" parent="Body" unique_id=1553399776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 1.4, 0)
+shape = SubResource("BoxShape3D_nviht")
+
+[node name="Side1" type="CollisionShape3D" parent="Body" unique_id=831207074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08, 1.6, -1.9)
+shape = SubResource("BoxShape3D_gjoxc")
+
+[node name="Front1" type="CollisionShape3D" parent="Body" unique_id=1327872614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.4, 0)
+shape = SubResource("BoxShape3D_0vv4q")
+
+[node name="Top" type="CollisionShape3D" parent="Body" unique_id=670814322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -1.9)
+shape = SubResource("BoxShape3D_q7i1m")

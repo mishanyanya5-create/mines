@@ -1,0 +1,40 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/sky.gdshader" id="1_y16lh"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_fpfwm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4k20"]
+shader = ExtResource("1_y16lh")
+shader_parameter/noise = ExtResource("2_fpfwm")
+shader_parameter/day = null
+
+[sub_resource type="Sky" id="Sky_w6aeo"]
+sky_material = SubResource("ShaderMaterial_g4k20")
+radiance_size = 2
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_w6aeo")
+ambient_light_source = 2
+ambient_light_color = Color(0.36, 0.48, 0.72, 1)
+ambient_light_energy = 0.16
+tonemap_mode = 4
+tonemap_exposure = 1.15
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.95
+glow_bloom = 0.03
+fog_enabled = true
+fog_light_color = Color(0.045, 0.062, 0.088, 1)
+fog_density = 0.016
+fog_sky_affect = 0.35
+fog_height = 2.0
+fog_height_density = 0.06
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.011
+volumetric_fog_albedo = Color(0.72, 0.8, 0.9, 1)
+volumetric_fog_length = 55.0
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.92

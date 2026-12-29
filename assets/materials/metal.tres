@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/rust_a.png" id="1_2qfgs"]
+[ext_resource type="Texture2D" path="res://assets/textures/rust_n.png" id="2_q2isa"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_2qfgs")
+metallic = 0.25
+metallic_specular = 0.35
+roughness = 0.62
+normal_enabled = true
+normal_texture = ExtResource("2_q2isa")
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+texture_filter = 5

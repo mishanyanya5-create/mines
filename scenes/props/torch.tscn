@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/torch.res" id="1_s7gyx"]
+
+[node name="Torch" type="Node3D" unique_id=1159602315]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1812257437]
+mesh = ExtResource("1_s7gyx")

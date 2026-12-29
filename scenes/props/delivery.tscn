@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/delivery.res" id="1_87lr0"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="2_ap6jt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y0x8n"]
+size = Vector3(1.9, 0.15, 1.4)
+
+[node name="Delivery" type="Node3D" unique_id=379895105]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=720902663]
+mesh = ExtResource("1_87lr0")
+
+[node name="Sign" type="Label3D" parent="." unique_id=1007605943]
+transform = Transform3D(0.99939084, -0.034899496, 0, 0.034899496, 0.99939084, 0, 0, 0, 1, -1.05, 1.55, -0.672)
+pixel_size = 0.0036
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "ДОСТАВКА"
+font = ExtResource("2_ap6jt")
+font_size = 60
+outline_size = 0
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=995057921]
+collision_mask = 0
+
+[node name="Pallet" type="CollisionShape3D" parent="Body" unique_id=508438552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_y0x8n")

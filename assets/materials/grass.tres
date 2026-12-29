@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="1_gjj3c"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_c82c8"]
+[ext_resource type="Texture2D" path="res://assets/textures/grass.png" id="3_8xqkc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gjj3c")
+shader_parameter/tex = ExtResource("3_8xqkc")
+shader_parameter/noise = ExtResource("2_c82c8")
+shader_parameter/sway = 0.16
+shader_parameter/tint = Color(1, 1, 1, 1)

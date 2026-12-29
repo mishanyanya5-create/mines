@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/fallen_tree.gd" id="1_3lt8u"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/log_low.res" id="2_gflhr"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/log_top.res" id="3_e5q57"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/fir_2.res" id="4_24tyf"]
+[ext_resource type="PackedScene" path="res://scenes/props/saw.tscn" id="5_edj55"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="6_yl1da"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b0elx"]
+size = Vector3(0.55, 4, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvdnv"]
+size = Vector3(2.4, 2.6, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0fc5d"]
+size = Vector3(0.72, 1.3, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m31v3"]
+size = Vector3(3, 2.6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vrbel"]
+size = Vector3(4.6, 3.6, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bt1ea"]
+size = Vector3(1.7, 2.8, 1.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fncfg"]
+size = Vector3(2, 2, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7lwi0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b8ur0"]
+
+[node name="FallenTree" type="Node3D" unique_id=1279277334]
+script = ExtResource("1_3lt8u")
+
+[node name="Low" type="MeshInstance3D" parent="." unique_id=1768168576]
+transform = Transform3D(0.90790313, 0.4190383, -0.010898634, 0, 0.025999894, 0.999662, 0.41917995, -0.9075963, 0.023605386, -5, 0.72, -24.8)
+mesh = ExtResource("2_gflhr")
+
+[node name="Top" type="MeshInstance3D" parent="." unique_id=226850753]
+transform = Transform3D(0.90790313, 0.4190383, -0.010898634, 0, 0.025999894, 0.999662, 0.41917995, -0.9075963, 0.023605386, -5, 0.72, -24.8)
+mesh = ExtResource("3_e5q57")
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=447601573]
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, -5, 0.07632616, -24.8)
+mesh = ExtResource("4_24tyf")
+
+[node name="Trunk" type="StaticBody3D" parent="." unique_id=2046092737]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Trunk" unique_id=983283674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.9263262, -24.8)
+shape = SubResource("BoxShape3D_b0elx")
+
+[node name="Notch" type="MeshInstance3D" parent="." unique_id=561472119]
+
+[node name="Saw" type="Node3D" parent="." unique_id=91735285 instance=ExtResource("5_edj55")]
+
+[node name="Block" type="StaticBody3D" parent="." unique_id=387034224]
+collision_mask = 0
+
+[node name="Root" type="CollisionShape3D" parent="Block" unique_id=1420352614]
+transform = Transform3D(0.9079032, 0, -0.41917998, 0, 1, 0, 0.41917998, 0, 0.9079032, -5.062856, 0.9, -24.663858)
+shape = SubResource("BoxShape3D_rvdnv")
+disabled = true
+
+[node name="Trunk" type="CollisionShape3D" parent="Block" unique_id=584136284]
+transform = Transform3D(0.9079032, 0, -0.41917998, 0, 1, 0, 0.41917998, 0, 0.9079032, -3.575264, 0.55, -27.88584)
+shape = SubResource("BoxShape3D_0fc5d")
+disabled = true
+
+[node name="Crown" type="CollisionShape3D" parent="Block" unique_id=1094301798]
+transform = Transform3D(0.9079032, 0, -0.41917998, 0, 1, 0, 0.41917998, 0, 0.9079032, -1.5638721, 1.2, -32.242317)
+shape = SubResource("BoxShape3D_m31v3")
+disabled = true
+
+[node name="Gate" type="CollisionShape3D" parent="Block" unique_id=2123426710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -34.6)
+shape = SubResource("BoxShape3D_vrbel")
+disabled = true
+
+[node name="Rest" type="StaticBody3D" parent="." unique_id=1617900405]
+collision_mask = 0
+
+[node name="Stump" type="CollisionShape3D" parent="Rest" unique_id=1137803070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5263262, -24.8)
+shape = SubResource("BoxShape3D_bt1ea")
+disabled = true
+
+[node name="Crown" type="CollisionShape3D" parent="Rest" unique_id=1609729581]
+transform = Transform3D(0.9079032, 0, -0.41917995, 0, 1, 0, 0.41917995, 0, 0.9079032, -6.4456325, 0.6, -29.541412)
+shape = SubResource("BoxShape3D_fncfg")
+disabled = true
+
+[node name="UseEast" type="StaticBody3D" parent="." unique_id=1396576317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5311654, 0.9922, -28.83517)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("6_yl1da")
+action = &"saw"
+
+[node name="Shape" type="CollisionShape3D" parent="UseEast" unique_id=835724011]
+shape = SubResource("BoxShape3D_7lwi0")
+disabled = true
+
+[node name="UseWest" type="StaticBody3D" parent="." unique_id=1842183079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5298588, 0.9922, -29.296268)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("6_yl1da")
+action = &"saw"
+index = 1
+
+[node name="Shape" type="CollisionShape3D" parent="UseWest" unique_id=140923696]
+shape = SubResource("BoxShape3D_b8ur0")
+disabled = true

@@ -1,0 +1,408 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/booth.gd" id="1_q3176"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/booth.res" id="2_tj0mk"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/booth_glass.res" id="3_o1f3x"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/bulb.res" id="4_6h2a7"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="5_c2i6g"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/vote_button.res" id="6_q2gqf"]
+[ext_resource type="SystemFont" path="res://assets/fonts/mono.tres" id="7_drwfn"]
+[ext_resource type="Texture2D" path="res://assets/textures/map.png" id="8_r1hby"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="9_3u2mp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_7t0ga"]
+size = Vector2(0.415, 0.312)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5pmr"]
+albedo_texture = ExtResource("8_r1hby")
+roughness = 0.95
+
+[sub_resource type="QuadMesh" id="QuadMesh_xirwe"]
+size = Vector2(1.58, 1.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ov8vt"]
+size = Vector3(4.15, 3, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gy8ph"]
+size = Vector3(0.7499999, 3, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cusma"]
+size = Vector3(2.3, 0.6, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8h04"]
+size = Vector3(7.2, 3, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mve6h"]
+size = Vector3(0.14, 3, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u17u4"]
+size = Vector3(0.14, 3, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ml08t"]
+size = Vector3(7.7999997, 0.1, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xetgg"]
+size = Vector3(7.2, 0.5, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rmd2p"]
+size = Vector3(3, 0.8, 0.78)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpp3c"]
+size = Vector3(0.5, 0.5, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rt1au"]
+size = Vector3(0.55, 1.9, 0.64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_po3qy"]
+size = Vector3(1.3, 0.62, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h7foh"]
+size = Vector3(0.26, 0.3, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48c1t"]
+size = Vector3(0.24, 0.66, 0.6)
+
+[node name="Booth" type="Node3D" unique_id=1505377562]
+script = ExtResource("1_q3176")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=450664890]
+mesh = ExtResource("2_tj0mk")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=620324567]
+cast_shadow = 0
+mesh = ExtResource("3_o1f3x")
+
+[node name="Bulb" type="MeshInstance3D" parent="." unique_id=1606170550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+cast_shadow = 0
+mesh = ExtResource("4_6h2a7")
+
+[node name="PorchBulb" type="MeshInstance3D" parent="." unique_id=1645270097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.57, -3.52)
+cast_shadow = 0
+mesh = ExtResource("4_6h2a7")
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=743327079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+light_color = Color(1, 0.85, 0.66, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+shadow_bias = 0.04
+omni_range = 11.0
+omni_attenuation = 1.1
+
+[node name="PorchLamp" type="SpotLight3D" parent="." unique_id=478610533]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, 0.95105654, 0, -0.95105654, 0.30901697, 1.7, 2.52, -3.52)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 2.0
+shadow_enabled = true
+spot_range = 9.0
+spot_attenuation = 0.9
+spot_angle = 62.0
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=1273557161]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.55, 1.055, 2.318)
+mesh = SubResource("QuadMesh_7t0ga")
+
+[node name="ScreenLight" type="OmniLight3D" parent="." unique_id=690205314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 1.9500002)
+light_color = Color(0.55, 0.85, 0.8, 1)
+light_energy = 0.35
+omni_range = 2.2
+
+[node name="VoteTitle" type="Label3D" parent="." unique_id=942404046]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.4819999, 1.69, 0.6000004)
+pixel_size = 0.0016
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "ГОЛОСОВАНИЕ"
+font = ExtResource("5_c2i6g")
+font_size = 40
+outline_size = 0
+
+[node name="VoteText" type="Label3D" parent="." unique_id=1095831697]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.4819999, 1.52, 0.6000004)
+pixel_size = 0.0017
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.45, 0.06, 0.04, 1)
+text = "ЗАВЕРШИТЬ НОЧЬ"
+font = ExtResource("5_c2i6g")
+font_size = 40
+outline_size = 0
+
+[node name="VoteCount" type="Label3D" parent="." unique_id=1095204969]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.4819999, 1.195, 0.6000004)
+pixel_size = 0.0014
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "0 / 1"
+font = ExtResource("5_c2i6g")
+font_size = 40
+outline_size = 0
+
+[node name="VoteButton" type="MeshInstance3D" parent="." unique_id=907993061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.455, 1.33, 0.6000004)
+mesh = ExtResource("6_q2gqf")
+
+[node name="Clock" type="Label3D" parent="." unique_id=963183670]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.55, 2.36, 2.9789999)
+pixel_size = 0.0032
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(1, 0.22, 0.12, 1)
+text = "22:00"
+font = ExtResource("7_drwfn")
+font_size = 64
+outline_size = 0
+
+[node name="Rules" type="Label3D" parent="." unique_id=238841443]
+transform = Transform3D(0.99990255, 0.01396218, 0, -0.01396218, 0.99990255, 0, 0, 0, 1, -1.045, 1.587, -3.034)
+pixel_size = 0.00093
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "ПАМЯТКА СМЕНЫ
+
+1. Возьмите фонарики со стены.
+2. Один остаётся у компьютера: снимки
+    делаются только отсюда.
+3. Остальные катят тележку к рельсам
+    и дальше в шахту. На развилках —
+    рычаг.
+4. Нашли его — кричите в рацию
+    тележки, пусть снимают. Вспышка
+    его прогонит.
+5. Верните тележку в будку: в ней
+    роутер, без него снимки не продать.
+6. БЕРЕГИТЕ ТОК, СИДИТЕ БЕЗ СВЕТА.
+    Скребутся в дверь — включайте!"
+font = ExtResource("7_drwfn")
+font_size = 40
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Kits" type="Label3D" parent="." unique_id=877207386]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7, 0.98, 3.0419998)
+pixel_size = 0.0026
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.86, 0.7, 0.3, 1)
+text = "НАБОРЫ ИНСТРУМЕНТОВ"
+font = ExtResource("5_c2i6g")
+font_size = 48
+outline_size = 0
+
+[node name="Sign" type="Label3D" parent="." unique_id=751449601]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5, 2.62, -3.175)
+pixel_size = 0.0036
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.75, 0.72, 0.62, 1)
+text = "НАБЛЮДАТЕЛЬНЫЙ ПУНКТ"
+font = ExtResource("5_c2i6g")
+font_size = 56
+outline_size = 0
+
+[node name="Map" type="MeshInstance3D" parent="." unique_id=1824660374]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5419998, 1.55, 1.95)
+material_override = SubResource("StandardMaterial3D_n5pmr")
+mesh = SubResource("QuadMesh_xirwe")
+
+[node name="MapTitle" type="Label3D" parent="." unique_id=1966879234]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.0905372, 1.4618047)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "ШАХТА № 6"
+font = ExtResource("5_c2i6g")
+font_size = 64
+outline_size = 0
+
+[node name="Map1" type="Label3D" parent="." unique_id=2025479856]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.3703805, 1.4405117)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "СТАРЫЙ ЗАБОЙ"
+font = ExtResource("5_c2i6g")
+font_size = 34
+outline_size = 0
+
+[node name="Map2" type="Label3D" parent="." unique_id=86954875]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.3659989, 2.474918)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "СКЛАД"
+font = ExtResource("5_c2i6g")
+font_size = 34
+outline_size = 0
+
+[node name="Map3" type="Label3D" parent="." unique_id=703846531]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.7946045, 1.4059492)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "ЗАТОПЛЕННЫЙ ЗАБОЙ"
+font = ExtResource("5_c2i6g")
+font_size = 34
+outline_size = 0
+
+[node name="Map4" type="Label3D" parent="." unique_id=271876039]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.7983383, 2.5094805)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "КРИСТАЛЛЫ"
+font = ExtResource("5_c2i6g")
+font_size = 34
+outline_size = 0
+
+[node name="Map5" type="Label3D" parent="." unique_id=1883492595]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.9518834, 2.0734375)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.62, 0.1, 0.07, 1)
+text = "ГНЕЗДО"
+font = ExtResource("5_c2i6g")
+font_size = 40
+outline_size = 0
+
+[node name="Map6" type="Label3D" parent="." unique_id=1613031809]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.5993097, 1.95)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "ПЕРЕКУР"
+font = ExtResource("5_c2i6g")
+font_size = 28
+outline_size = 0
+
+[node name="Map7" type="Label3D" parent="." unique_id=1524424688]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5379999, 1.0748, 2.045664)
+pixel_size = 0.0011
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.13, 0.11, 0.1, 1)
+text = "ВЫХОД"
+font = ExtResource("5_c2i6g")
+font_size = 34
+outline_size = 0
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1528721853]
+collision_mask = 0
+
+[node name="NorthLeft" type="CollisionShape3D" parent="Body" unique_id=1541998813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.525, 1.5, -3.1)
+shape = SubResource("BoxShape3D_ov8vt")
+
+[node name="NorthRight" type="CollisionShape3D" parent="Body" unique_id=1819176829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.225, 1.5, -3.1)
+shape = SubResource("BoxShape3D_gy8ph")
+
+[node name="Lintel" type="CollisionShape3D" parent="Body" unique_id=1150404559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.7, -3.1)
+shape = SubResource("BoxShape3D_cusma")
+
+[node name="South" type="CollisionShape3D" parent="Body" unique_id=790913279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3.1)
+shape = SubResource("BoxShape3D_h8h04")
+
+[node name="West" type="CollisionShape3D" parent="Body" unique_id=672027547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.5, 0)
+shape = SubResource("BoxShape3D_mve6h")
+
+[node name="East" type="CollisionShape3D" parent="Body" unique_id=270852194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.5, 0)
+shape = SubResource("BoxShape3D_u17u4")
+
+[node name="Roof" type="CollisionShape3D" parent="Body" unique_id=879039783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_ml08t")
+
+[node name="Floor" type="CollisionShape3D" parent="Body" unique_id=1016907885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_xetgg")
+
+[node name="Desk" type="CollisionShape3D" parent="Body" unique_id=92962811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.4, 2.5500002)
+shape = SubResource("BoxShape3D_rmd2p")
+
+[node name="Monitor" type="CollisionShape3D" parent="Body" unique_id=1120542495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 2.5500002)
+shape = SubResource("BoxShape3D_kpp3c")
+
+[node name="Locker" type="CollisionShape3D" parent="Body" unique_id=158943611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.28, 0.95, -2.6799998)
+shape = SubResource("BoxShape3D_rt1au")
+
+[node name="UseComputer" type="StaticBody3D" parent="." unique_id=1458230404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1, 2.4500003)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("9_3u2mp")
+action = &"computer"
+
+[node name="Shape" type="CollisionShape3D" parent="UseComputer" unique_id=1079086509]
+shape = SubResource("BoxShape3D_po3qy")
+
+[node name="UseSwitch" type="StaticBody3D" parent="." unique_id=45383760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.35, -3.03)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("9_3u2mp")
+action = &"light_switch"
+
+[node name="Shape" type="CollisionShape3D" parent="UseSwitch" unique_id=1929467335]
+shape = SubResource("BoxShape3D_h7foh")
+
+[node name="UseVote" type="StaticBody3D" parent="." unique_id=115219643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.45, 0.6000004)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("9_3u2mp")
+action = &"vote"
+
+[node name="Shape" type="CollisionShape3D" parent="UseVote" unique_id=1854616534]
+shape = SubResource("BoxShape3D_48c1t")

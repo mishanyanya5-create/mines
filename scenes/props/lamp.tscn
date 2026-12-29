@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mine_lamp.gd" id="1_i24t0"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/mine_lamp.res" id="2_jide0"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/bulb.res" id="3_2xsn7"]
+
+[node name="MineLamp" type="Node3D" unique_id=266849329]
+script = ExtResource("1_i24t0")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=343140176]
+mesh = ExtResource("2_jide0")
+
+[node name="Bulb" type="MeshInstance3D" parent="." unique_id=2013523034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+cast_shadow = 0
+mesh = ExtResource("3_2xsn7")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1544379505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+light_color = Color(1, 0.66, 0.34, 1)
+light_energy = 1.5
+light_volumetric_fog_energy = 1.2
+omni_range = 9.0
+omni_attenuation = 1.2

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bark_a.png" id="1_woucj"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_n.png" id="2_k5hj0"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_woucj")
+metallic_specular = 0.35
+normal_enabled = true
+normal_texture = ExtResource("2_k5hj0")
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+texture_filter = 5

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/rock.gdshader" id="1_luglo"]
+[ext_resource type="Texture2D" path="res://assets/textures/gravel_a.png" id="2_jdi5u"]
+[ext_resource type="Texture2D" path="res://assets/textures/gravel_n.png" id="3_m72sx"]
+[ext_resource type="Texture2D" path="res://assets/textures/forest_a.png" id="4_d8ju1"]
+[ext_resource type="Texture2D" path="res://assets/textures/forest_n.png" id="5_pb1t6"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="6_pular"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_a.png" id="7_3neky"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_n.png" id="8_u15xp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_luglo")
+shader_parameter/wall_a = ExtResource("7_3neky")
+shader_parameter/wall_n = ExtResource("8_u15xp")
+shader_parameter/floor_a = ExtResource("2_jdi5u")
+shader_parameter/floor_n = ExtResource("3_m72sx")
+shader_parameter/forest_a = ExtResource("4_d8ju1")
+shader_parameter/forest_n = ExtResource("5_pb1t6")
+shader_parameter/noise = ExtResource("6_pular")
+shader_parameter/wall_scale = null
+shader_parameter/floor_scale = null
+shader_parameter/bump = null
+shader_parameter/tint = null

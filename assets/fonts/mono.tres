@@ -1,0 +1,6 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Consolas", "Lucida Console", "DejaVu Sans Mono", "Courier New", "monospace")
+font_weight = 500
+generate_mipmaps = true

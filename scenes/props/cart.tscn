@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/cart.gd" id="1_ln8w0"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cart_handles.res" id="2_w5lhj"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cart.res" id="3_fb10i"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cart_wheel.res" id="4_dg1jm"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/lamp_yoke.res" id="5_6lf0j"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/lamp_body.res" id="6_2lanj"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/lamp_lens.res" id="7_xlnsn"]
+[ext_resource type="Texture2D" path="res://assets/textures/cookie.png" id="8_bylcl"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cam_mount.res" id="9_n7xo2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/cam_body.res" id="10_gi60w"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="11_0w4bm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d17rv"]
+size = Vector3(0.95, 0.7, 1.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_st5ou"]
+size = Vector3(0.24, 0.9, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2a3jq"]
+size = Vector3(0.95, 0.75, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gvr5k"]
+size = Vector3(0.95, 0.75, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_re1mh"]
+size = Vector3(0.4, 0.48, 0.46)
+
+[node name="Cart" type="AnimatableBody3D" unique_id=486698545]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_ln8w0")
+
+[node name="Handles" type="MeshInstance3D" parent="." unique_id=1170467960]
+cast_shadow = 0
+mesh = ExtResource("2_w5lhj")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1032333395]
+mesh = ExtResource("3_fb10i")
+
+[node name="Wheels" type="Node3D" parent="." unique_id=1644154742]
+
+[node name="WLF" type="MeshInstance3D" parent="Wheels" unique_id=1332415594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.16, -0.48)
+mesh = ExtResource("4_dg1jm")
+
+[node name="WLB" type="MeshInstance3D" parent="Wheels" unique_id=878032799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.16, 0.48)
+mesh = ExtResource("4_dg1jm")
+
+[node name="WRF" type="MeshInstance3D" parent="Wheels" unique_id=1270775983]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.35, 0.16, -0.48)
+mesh = ExtResource("4_dg1jm")
+
+[node name="WRB" type="MeshInstance3D" parent="Wheels" unique_id=551923051]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.35, 0.16, 0.48)
+mesh = ExtResource("4_dg1jm")
+
+[node name="LampPan" type="Node3D" parent="." unique_id=937623301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.815, -0.62)
+
+[node name="Yoke" type="MeshInstance3D" parent="LampPan" unique_id=807654018]
+mesh = ExtResource("5_6lf0j")
+
+[node name="LampTilt" type="Node3D" parent="LampPan" unique_id=1241584183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 0)
+
+[node name="Body" type="MeshInstance3D" parent="LampPan/LampTilt" unique_id=334914854]
+mesh = ExtResource("6_2lanj")
+
+[node name="LampLens" type="MeshInstance3D" parent="LampPan/LampTilt" unique_id=759305798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.084)
+mesh = ExtResource("7_xlnsn")
+
+[node name="Lamp" type="SpotLight3D" parent="LampPan/LampTilt" unique_id=1676410536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 14.0
+light_volumetric_fog_energy = 1.6
+light_projector = ExtResource("8_bylcl")
+shadow_enabled = true
+spot_range = 26.0
+spot_attenuation = 1.1
+spot_angle = 40.0
+
+[node name="CamPan" type="Node3D" parent="." unique_id=1513345521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.05)
+
+[node name="Mount" type="MeshInstance3D" parent="CamPan" unique_id=1345225733]
+mesh = ExtResource("9_n7xo2")
+
+[node name="CamTilt" type="Node3D" parent="CamPan" unique_id=216407920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+
+[node name="Body" type="MeshInstance3D" parent="CamPan/CamTilt" unique_id=215540930]
+mesh = ExtResource("10_gi60w")
+
+[node name="Eye" type="Marker3D" parent="CamPan/CamTilt" unique_id=802574326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24)
+
+[node name="Flash" type="SpotLight3D" parent="CamPan/CamTilt" unique_id=1350115790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.1)
+visible = false
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.0
+shadow_enabled = true
+spot_range = 42.0
+spot_attenuation = 0.7
+spot_angle = 58.0
+
+[node name="FlashGlow" type="OmniLight3D" parent="CamPan/CamTilt" unique_id=208751786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.3)
+visible = false
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.0
+omni_range = 14.0
+
+[node name="Speaker" type="Marker3D" parent="." unique_id=1228268828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.7, -0.3)
+
+[node name="ShapeBase" type="CollisionShape3D" parent="." unique_id=1611374287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_d17rv")
+
+[node name="ShapeMast" type="CollisionShape3D" parent="." unique_id=629883290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.05)
+shape = SubResource("BoxShape3D_st5ou")
+
+[node name="UseBack" type="StaticBody3D" parent="." unique_id=1075313507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.98)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("11_0w4bm")
+action = &"cart_grab"
+index = 1
+
+[node name="Shape" type="CollisionShape3D" parent="UseBack" unique_id=1796955840]
+shape = SubResource("BoxShape3D_2a3jq")
+
+[node name="UseFront" type="StaticBody3D" parent="." unique_id=537684603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("11_0w4bm")
+action = &"cart_grab"
+index = -1
+
+[node name="Shape" type="CollisionShape3D" parent="UseFront" unique_id=1604097610]
+shape = SubResource("BoxShape3D_gvr5k")
+
+[node name="UseLamp" type="StaticBody3D" parent="." unique_id=1004761019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.9, -0.6)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("11_0w4bm")
+action = &"cart_lamp"
+
+[node name="Shape" type="CollisionShape3D" parent="UseLamp" unique_id=732738391]
+shape = SubResource("BoxShape3D_re1mh")

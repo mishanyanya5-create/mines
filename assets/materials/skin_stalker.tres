@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/character.gdshader" id="1_6sv7i"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_4mpw0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6sv7i")
+shader_parameter/noise = ExtResource("2_4mpw0")
+shader_parameter/scale = 1.7
+shader_parameter/bump = 0.01
+shader_parameter/contrast = 0.42
+shader_parameter/rough = 0.55
+shader_parameter/gloss = 0.55
+shader_parameter/rim_color = Color(0.004, 0.004, 0.005, 1)

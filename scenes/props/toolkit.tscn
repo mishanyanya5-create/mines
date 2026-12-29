@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/toolkit.res" id="1_p7v8y"]
+[ext_resource type="SystemFont" path="res://assets/fonts/title.tres" id="2_kox3m"]
+
+[node name="Toolkit" type="Node3D" unique_id=264855989]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1132876968]
+mesh = ExtResource("1_p7v8y")
+
+[node name="Text" type="Label3D" parent="." unique_id=1071353551]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.1032, 0.08, 0)
+pixel_size = 0.001
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.07, 0.07, 0.08, 1)
+text = "ИНСТРУМЕНТ"
+font = ExtResource("2_kox3m")
+font_size = 26
+outline_size = 0

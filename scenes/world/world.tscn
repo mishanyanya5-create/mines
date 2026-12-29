@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1_1fp7r"]
+[ext_resource type="PackedScene" path="res://scenes/world/surface.tscn" id="2_6m72w"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine.tscn" id="3_v5dby"]
+
+[node name="World" type="Node3D" unique_id=523961845]
+script = ExtResource("1_1fp7r")
+
+[node name="Surface" type="Node3D" parent="." unique_id=596262159 instance=ExtResource("2_6m72w")]
+
+[node name="Mine" type="Node3D" parent="." unique_id=1355497867 instance=ExtResource("3_v5dby")]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=983723917]
+transform = Transform3D(-0.84804803, -0.32625094, 0.41758215, 0, 0.7880108, 0.6156615, -0.5299193, 0.5221105, -0.668271, 0, 30, 0)
+light_color = Color(0.58, 0.7, 1, 1)
+light_energy = 0.16
+light_volumetric_fog_energy = 1.4
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.6
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.22
+directional_shadow_max_distance = 55.0

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/trap_base.res" id="1_qx4h4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/trap_jaw.res" id="2_1cnuq"]
+
+[node name="Trap" type="Node3D" unique_id=147947315]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=182399110]
+mesh = ExtResource("1_qx4h4")
+
+[node name="JawA" type="MeshInstance3D" parent="." unique_id=1755211183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
+mesh = ExtResource("2_1cnuq")
+
+[node name="JawB" type="MeshInstance3D" parent="." unique_id=1447822528]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.022, 0)
+mesh = ExtResource("2_1cnuq")
